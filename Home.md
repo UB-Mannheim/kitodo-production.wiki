@@ -51,4 +51,12 @@ mariadb kitodo < Kitodo/setup/default.sql
 
 cd ~/kitodo-production
 mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
+
+cd /opt
+# See https://tomcat.apache.org/tomcat-9.0-doc/RUNNING.txt.
+wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.90/bin/apache-tomcat-9.0.90.tar.gz
+tar xvzf apache-tomcat-9.0.90.tar.gz
+export CATALINA_HOME=$PWD/apache-tomcat-9.0.90
+export JRE_HOME=/usr/lib/jvm/java-17-openjdk-arm64
+$CATALINA_HOME/bin/catalina.sh start
 ```
