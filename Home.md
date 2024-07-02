@@ -22,6 +22,8 @@ git clone https://github.com/kitodo/kitodo-production.git
 service mariadb start
 
 cd ~/kitodo-production
+mkdir -p config-local
+cp Kitodo/src/main/resources/kitodo_config.properties config-local/
 mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
 ```
 
