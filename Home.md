@@ -39,6 +39,7 @@ apt update
 apt install git maven openjdk-17-jdk-headless
 apt install gnupg imagemagick mariadb-server sudo wget
 git clone https://github.com/kitodo/kitodo-production.git
+cd ~/kitodo-production
 
 service mariadb start
 ln -s database.yml.actions config/database.yml
@@ -49,7 +50,6 @@ mariadb -e "GRANT ALL ON kitodo.* TO 'kitodo'@'localhost';"
 mariadb kitodo < Kitodo/setup/schema.sql
 mariadb kitodo < Kitodo/setup/default.sql
 
-cd ~/kitodo-production
 mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
 
 cd /opt
