@@ -2,17 +2,53 @@ Welcome to the kitodo-production wiki!
 
 ## Test installation
 
+### Podman
+
+#### Debian bullseye
+
 ```
 podman run --name kitodo -it docker.io/debian:bullseye-slim bash
 ```
 
 ```
+export LANG=C.UTF-8
+
 cd
 apt update
 apt install git maven openjdk-11-jdk-headless tomcat9
 apt install gnupg imagemagick mysql-server sudo wget
 git clone https://github.com/kitodo/kitodo-production.git
 
+service mariadb start
+
+cd ~/kitodo-production
+mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
+```
+
+#### Debian bookworm
+
+```
+podman run --expose 8080 --name kitodo -it docker.io/debian:bookworm-slim bash
+```
+
+```
 export LANG=C.UTF-8
+
+cd
+apt update
+apt install git maven openjdk-17-jdk-headless
+apt install gnupg imagemagick mariadb-server sudo wget
+git clone https://github.com/kitodo/kitodo-production.git
+
+service mariadb start
+ln -s database.yml.actions config/database.yml
+cp Kitodo-DataManagement/src/main/resources/db/config/flyway.properties.actions Kitodo-DataManagement/src/main/resources/db/config/flyway.properties
+mariadb -e 'CREATE DATABASE kitodo;'
+mariadb -e "CREATE USER 'kitodo'@'localhost' IDENTIFIED BY 'kitodo';"
+mariadb -e "GRANT ALL ON kitodo.* TO 'kitodo'@'localhost';"
+mariadb kitodo < Kitodo/setup/schema.sql
+mariadb kitodo < Kitodo/setup/default.sql
+
+cd ~/kitodo-production
 mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
 ```
