@@ -2,6 +2,14 @@ Welcome to the kitodo-production wiki!
 
 ## Test installation
 
+### macOS (M1, M2, ...)
+```
+brew install openjdk@11 tomcat@9
+export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.90/libexec
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+$CATALINA_HOME/bin/catalina.sh start
+```
+
 ### Podman
 
 #### Debian bullseye
