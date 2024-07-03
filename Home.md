@@ -34,6 +34,16 @@ Start MariaDB as a service which automatically starts at reboot:
 brew services start mariadb
 ```
 
+Optionally build Kitodo.Production:
+```
+cd
+git clone https://github.com/kitodo/kitodo-production.git
+cd ~/kitodo-production
+mkdir -p config-local
+cp Kitodo/src/main/resources/kitodo_config.properties config-local/
+mvn install
+```
+
 ### Podman
 
 #### Debian bullseye
