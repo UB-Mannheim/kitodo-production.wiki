@@ -3,6 +3,9 @@ Welcome to the kitodo-production wiki!
 ## Test installation
 
 ### macOS (M1, M2, ...)
+The pre-installed Java (OpenJDK 22.0.1 in `/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home`) is too new for the current Kitodo.Production.
+
+Install supported versions of OpenJDK and Tomcat with Homebrew and start Tomcat:
 ```
 brew install openjdk@11 tomcat@9
 export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.90/libexec
