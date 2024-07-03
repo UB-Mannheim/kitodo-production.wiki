@@ -5,12 +5,33 @@ Welcome to the kitodo-production wiki!
 ### macOS (M1, M2, ...)
 The pre-installed Java (OpenJDK 22.0.1 in `/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home`) is too new for the current Kitodo.Production.
 
-Install supported versions of OpenJDK and Tomcat with Homebrew and start Tomcat:
+Install supported versions of MariaDB, Opensearch, OpenJDK and Tomcat with Homebrew:
 ```
-brew install openjdk@11 tomcat@9
+brew install mariadb opensearch openjdk@11 tomcat@9
+```
+
+Start Tomcat (only for a single test):
+```
 export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.90/libexec
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 $CATALINA_HOME/bin/catalina.sh start
+```
+
+Start Tomcat as a service which automatically starts at reboot:
+```
+export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.90/libexec
+echo JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home > $CATALINA_HOME/bin/setenv.sh
+brew services start tomcat@9
+```
+
+Start Opensearch as a service which automatically starts at reboot:
+```
+brew services start opensearch
+```
+
+Start MariaDB as a service which automatically starts at reboot:
+```
+brew services start mariadb
 ```
 
 ### Podman
