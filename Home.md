@@ -19,7 +19,7 @@ $CATALINA_HOME/bin/catalina.sh start
 
 Start Tomcat as a service which automatically starts at reboot:
 ```
-export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.90/libexec
+export CATALINA_HOME=/opt/homebrew/Cellar/$(brew list --version tomcat@9|sed 's/ /\//')/libexec
 echo JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home > $CATALINA_HOME/bin/setenv.sh
 brew services start tomcat@9
 ```
