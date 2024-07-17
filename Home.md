@@ -109,4 +109,5 @@ $CATALINA_HOME/bin/catalina.sh start
 
 ```
 mvn dependency:tree
+mvn dependency:tree -Dverbose
 ```
