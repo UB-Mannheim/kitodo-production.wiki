@@ -7,7 +7,7 @@ The pre-installed Java (OpenJDK 22.0.1 in `/Library/Java/JavaVirtualMachines/ope
 
 Install supported versions of MariaDB, Opensearch, OpenJDK and Tomcat with Homebrew:
 ```
-brew install mariadb opensearch openjdk@11 tomcat@9
+brew install mariadb opensearch openjdk@17 tomcat@9
 ```
 
 Start Tomcat (only for a single test):
