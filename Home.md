@@ -104,3 +104,9 @@ export CATALINA_HOME=$PWD/apache-tomcat-9.0.90
 export JRE_HOME=/usr/lib/jvm/java-17-openjdk-arm64
 $CATALINA_HOME/bin/catalina.sh start
 ```
+
+### Useful Maven commands
+
+```
+mvn dependency:tree
+```
