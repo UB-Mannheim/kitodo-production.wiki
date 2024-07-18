@@ -3,7 +3,7 @@ Welcome to the kitodo-production wiki!
 ## Test installation
 
 ### macOS (M1, M2, ...)
-The pre-installed Java (OpenJDK 22.0.1 in `/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home`) is too new for the current Kitodo.Production.
+The pre-installed Java (OpenJDK 22.0.1 in `/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home`) is too new for the current Kitodo.Production. OpenJDK 17 is available, too, and can be used with some modifications.
 
 Install supported versions of MariaDB, Opensearch, OpenJDK and Tomcat with Homebrew:
 ```
@@ -17,7 +17,7 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 $CATALINA_HOME/bin/catalina.sh start
 ```
 
-Start Tomcat as a service which automatically starts at reboot:
+Or start Tomcat as a service which automatically starts at reboot:
 ```
 export CATALINA_HOME=/opt/homebrew/Cellar/$(brew list --version tomcat@9|sed 's/ /\//')/libexec
 echo JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home > $CATALINA_HOME/bin/setenv.sh
@@ -32,6 +32,18 @@ brew services start opensearch
 Start MariaDB as a service which automatically starts at reboot:
 ```
 brew services start mariadb
+```
+
+Create a new Kitodo database:
+```
+mariadb -e 'DROP DATABASE IF EXISTS kitodo;'
+mariadb -e 'CREATE DATABASE kitodo;'
+mariadb -e "CREATE USER IF NOT EXISTS 'kitodo'@'localhost' IDENTIFIED BY 'kitodo';"
+mariadb -e "GRANT ALL ON kitodo.* TO 'kitodo'@'localhost';"
+mariadb kitodo < Kitodo/setup/schema.sql
+mariadb kitodo < Kitodo/setup/default.sql
+# Update the database (needed because the default setup is old).
+mvn clean install -B '-Pflyway'
 ```
 
 Optionally build Kitodo.Production:
