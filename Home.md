@@ -120,6 +120,9 @@ $CATALINA_HOME/bin/catalina.sh start
 ### Useful Maven commands
 
 ```
+mvn dependency:analyze
 mvn dependency:tree
 mvn dependency:tree -Dverbose
+mvn versions:update-properties --no-snapshot-updates -DallowMajorUpdates=false -DallowMinorUpdates=false
+mvn versions:use-latest-releases -DallowMajorUpdates=false -DallowMinorUpdates=false
 ```
