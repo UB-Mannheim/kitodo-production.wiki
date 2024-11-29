@@ -87,7 +87,7 @@ cp Kitodo/src/main/resources/kitodo_config.properties config-local/
 mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
 ```
 
-#### Debian bookworm
+#### Debian bookworm, trixie
 
 ```
 podman run --expose 8080 --name kitodo -it docker.io/debian:bookworm-slim bash
