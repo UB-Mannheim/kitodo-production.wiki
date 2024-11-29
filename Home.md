@@ -56,7 +56,13 @@ cp Kitodo/src/main/resources/kitodo_config.properties config-local/
 mvn install
 ```
 
-### Podman
+### Linux, Windows, Docker, Podman
+
+The instructions for an installation on Linux also apply to the installation on Windows with the Windows Subsystem for Linux (WSL)
+and to the installation in a Docker or Podman container.
+
+With Podman Desktop it is very easy to install and run an instance of Kitodo.Production.
+This is suggested for tests and development.
 
 #### Debian bullseye
 
@@ -98,6 +104,8 @@ git clone https://github.com/kitodo/kitodo-production.git
 cd ~/kitodo-production
 
 service mariadb start
+mkdir -p config-local
+cp Kitodo/src/main/resources/kitodo_config.properties config-local/
 ln -s database.yml.actions config/database.yml
 cp Kitodo-DataManagement/src/main/resources/db/config/flyway.properties.actions Kitodo-DataManagement/src/main/resources/db/config/flyway.properties
 mariadb -e 'CREATE DATABASE kitodo;'
