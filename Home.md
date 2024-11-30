@@ -12,7 +12,7 @@ brew install mariadb opensearch openjdk@17 tomcat@9
 
 Start Tomcat (only for a single test):
 ```
-export CATALINA_HOME=/opt/homebrew/Cellar/tomcat@9/9.0.97/libexec
+export CATALINA_HOME=/opt/homebrew/opt/tomcat@9/libexec
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 $CATALINA_HOME/bin/catalina.sh start
 ```
@@ -120,8 +120,8 @@ cd /opt
 # See https://tomcat.apache.org/tomcat-9.0-doc/RUNNING.txt.
 wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.97/bin/apache-tomcat-9.0.97.tar.gz
 tar xvzf apache-tomcat-9.0.97 apache-tomcat-9.0.97.tar.gz
-ln -s apache-tomcat-9.0.97 apache-tomcat
-export CATALINA_HOME=$PWD/apache-tomcat
+ln -s apache-tomcat-9.0.97 tomcat@9
+export CATALINA_HOME=$PWD/tomcat@9
 export JRE_HOME=/usr/lib/jvm/java-17-openjdk-arm64
 $CATALINA_HOME/bin/catalina.sh start
 ```
