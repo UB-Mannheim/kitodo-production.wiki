@@ -89,7 +89,7 @@ mvn clean install -B '-Pall-tests,flyway,checkstyle,!development'
 
 #### Debian bookworm, trixie
 
-Note: openjdk-11-jdk-headless is not available for Debian trixie.
+Note: openjdk-11-jdk-headless is not available for Debian bookworm and trixie, but can be installed from Debian sid.
 
 ```
 podman run --expose 8080 --name kitodo -it docker.io/debian:bookworm-slim bash
