@@ -98,8 +98,8 @@ export LANG=C.UTF-8
 
 cd
 apt update
-apt install git maven openjdk-17-jdk-headless
-apt install gnupg imagemagick mariadb-server sudo wget
+apt install -y git maven openjdk-17-jdk-headless
+apt install -y gnupg imagemagick mariadb-server sudo wget
 git clone https://github.com/kitodo/kitodo-production.git
 cd ~/kitodo-production
 
