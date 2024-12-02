@@ -70,6 +70,8 @@ This is suggested for tests and development.
 podman run --name kitodo -it docker.io/debian:bullseye-slim bash
 ```
 
+Install OpenSearch following the [official documentation](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/#install-opensearch-from-an-apt-repository).
+
 ```
 export LANG=C.UTF-8
 
@@ -94,6 +96,8 @@ Note: openjdk-11-jdk-headless is not available for Debian bookworm and trixie, b
 ```
 podman run --expose 8080 --name kitodo -it docker.io/debian:bookworm-slim bash
 ```
+
+Install OpenSearch following the [official documentation](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/#install-opensearch-from-an-apt-repository).
 
 ```
 export LANG=C.UTF-8
